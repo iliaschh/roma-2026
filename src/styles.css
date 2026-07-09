@@ -340,6 +340,22 @@ html.dark .info-card.myth h3 { color: #b79ad6; }
   color: var(--terra);
 }
 .player-btn:active { transform: scale(0.93); }
+.player-btn:disabled { opacity: 0.45; }
+.player-btn { flex-direction: column; gap: 0; }
+.player-btn .cap { font-size: 9px; font-weight: 700; letter-spacing: 0.4px; margin-top: -1px; }
+
+.player-range {
+  width: 100%;
+  margin-top: 14px;
+  accent-color: var(--terra);
+  height: 22px;
+}
+.player-times {
+  display: flex; justify-content: space-between;
+  font-size: 11.5px; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
 .player-btn.big {
   width: 68px; height: 68px;
   background: var(--terra);

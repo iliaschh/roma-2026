@@ -215,6 +215,14 @@ async function dbDeletePdf(id) {
   });
 }
 
+/* ---------- Audio pregrabado ---------- */
+
+/* Carpeta de MP3 narrados (audio/<id>.mp3). Ruta relativa: funciona en
+   GitHub Pages y en local; si el archivo no existe (p. ej. dentro del
+   Artifact, que bloquea peticiones), el reproductor cae a la voz del
+   dispositivo automáticamente. */
+const AUDIO_BASE = "audio/";
+
 /* ---------- Enlaces externos ---------- */
 
 const MY_MAPS_VIEW_URL =

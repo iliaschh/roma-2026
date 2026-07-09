@@ -79,14 +79,20 @@ y pide en Claude Code que republique `dist/artifact.html` (mantiene la misma URL
 
 ## Audioguía
 
-Cada punto tiene un reproductor (play/pausa, párrafo anterior/siguiente,
-selector de voz y velocidad) que narra el texto con la síntesis de voz del
-propio dispositivo (Web Speech API): gratis, sin conexión y sin límites.
-En Android las mejores voces son las neuronales de Google en es-ES
-(Ajustes → Sistema → Idioma → Salida de texto a voz); en iPhone, las voces
-de Siri en español (España). El párrafo en curso se resalta en el texto.
-Si el navegador no soporta síntesis de voz, se ofrece el botón de copiar
-para pegar el texto en ElevenLabs, Wondercraft, etc.
+Cada punto tiene un reproductor con audio **pregrabado con voz neuronal**
+(es-ES «Álvaro» de Microsoft Edge TTS): play/pausa, ±10 s, barra de
+progreso, velocidad, y resaltado aproximado del párrafo en curso.
+Los MP3 viven en `audio/<id>.mp3` (~48 kbps mono, generados con el script
+`gen-audio.js` guardado en el scratchpad de Claude Code; es reanudable y
+se salta los ya generados).
+
+Si un MP3 no existe o no puede cargarse (por ejemplo, dentro del Artifact
+de claude.ai, que bloquea peticiones externas), el reproductor cae
+automáticamente a la síntesis de voz del dispositivo (Web Speech API),
+y si tampoco hay, ofrece copiar el texto para ElevenLabs/Wondercraft.
+
+Tras añadir o editar un texto narrativo, regenera su audio borrando el
+MP3 correspondiente y ejecutando el generador de nuevo.
 
 ## Notas
 
